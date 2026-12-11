@@ -1,0 +1,232 @@
+{
+  "event": {
+    "companyName": "PT SATYAMITRA KEMAS LESTARI TBK",
+    "committeeName": "Panitia Natal 2026",
+    "eventTitle": "Christmas Celebration 2026",
+    "eventSubtitle": "Merayakan Kasih, Rasa Syukur, dan Kebersamaan Keluarga Besar Perusahaan",
+    "christmasTheme": "Light of Togetherness, Strength for Tomorrow",
+    "themeQuote": "Terang yang kita bagikan dalam kerja sama sehari-hari adalah hadiah terindah bagi sesama di sepanjang tahun.",
+    "quoteSource": "Refleksi Natal Perusahaan 2026",
+    "greetingHeading": "Salam Damai Sejahtera untuk Seluruh Rekan Kerja,",
+    "greetingBody": "Menutup tahun 2026 yang penuh karya dan kolaborasi, manajemen bersama Panitia Natal mengundang seluruh karyawan lintas divisi untuk berkumpul dalam suasana hangat dan penuh syukur. Mari sejenak melepas penat rutinitas, mempererat tali persaudaraan, dan menyongsong tahun baru dengan semangat baru.",
+    "greetingSigner": "Hendra Wijaya & Tim Panitia Natal 2026",
+    "greetingRole": "Direksi & Ketua Panitia Perayaan Natal",
+    "startIso": "2026-12-18T11:00:00+07:00",
+    "endIso": "2026-12-18T13:00:00+07:00",
+    "timezoneLabel": "WIB",
+    "venueName": "SKL 1",
+    "venueRoom": "Ruang Training SKL 1",
+    "venueAddress": "PT. Satyamitra Kemas Lestari",
+    "mapsUrl": "https://maps.app.goo.gl/QLYgrxg6tVsg629D8",
+    "dresscodeTitle": "Seragam Kerja",
+    "dresscodeDescription": "Kenakan busana rapi dan nyaman dengan sentuhan palet warna Natal: Hijau Pinus, Putih Gading, Merah Marun, atau aksen Emas Hangat.",
+    "dresscodeSwatches": [],
+    "importantNotes": [
+      "Pengambilan nomor kupon doorprize dan nomor tukar kado bisa diambil saat datang.",
+      "Peserta tukar kado dianjurkan membawa bingkisan bernilai Rp50.000–Rp75.000 yang dibungkus dengan kertas kado dibalik tanpa nama.",
+      "Tersedia makanan kotak yang enak bagi karyawan yang hadir."
+    ],
+    "rundown": [
+      {
+        "id": "rd-1",
+        "time": "17:00 – 17:30",
+        "title": "Registrasi Ulang & Welcome Drinks",
+        "description": "Pengisian daftar hadir, foto bersama di area foyer, dan pengambilan nomor kupon doorprize.",
+        "pic": "Tim Sekretariat"
+      },
+      {
+        "id": "rd-2",
+        "time": "17:30 – 18:15",
+        "title": "Ibadah Syukur & Doa Pembuka Natal",
+        "description": "Pujian bersama, renungan singkat Natal, dan penyalaan lilin kebersamaan lintas divisi.",
+        "pic": "Tim Kerohanian"
+      },
+      {
+        "id": "rd-3",
+        "time": "18:15 – 18:45",
+        "title": "Sambutan Manajemen & Kaleidoskop 2026",
+        "description": "Ucapan terima kasih Direksi atas pencapaian tim dan pemutaran video kilas balik tahun 2026.",
+        "pic": "Manajemen & HR/GA"
+      },
+      {
+        "id": "rd-4",
+        "time": "18:45 – 19:45",
+        "title": "Makan Malam Bersama & Akustik Natal",
+        "description": "Jamuan makan malam hangat diiringi penampilan akustik dari rekan-rekan divisi.",
+        "pic": "Konsumsi & Acara"
+      },
+      {
+        "id": "rd-5",
+        "time": "19:45 – 20:45",
+        "title": "Tukar Kado, Games Interaktif & Doorprize",
+        "description": "Pengundian hadiah utama akhir tahun, sesi tukar kado, dan penghargaan kostum terbaik.",
+        "pic": "MC & Panitia"
+      },
+      {
+        "id": "rd-6",
+        "time": "20:45 – 21:30",
+        "title": "Ramah Tamah & Penutup",
+        "description": "Sesi foto seluruh keluarga besar perusahaan dan ramah tamah sebelum pulang.",
+        "pic": "Seluruh Panitia"
+      }
+    ],
+    "theme": {
+      "presetId": "warm_ivory_gingerbread",
+      "customColors": {
+        "primary": null,
+        "background": null,
+        "accent": null
+      },
+      "ornamentStyle": "complete",
+      "ornamentIntensity": "super_festive",
+      "particleType": "snowflakes",
+      "particlesEnabled": true
+    },
+    "musicEnabled": true,
+    "musicTrackId": "preset-silent-night",
+    "musicCustomTracks": [],
+    "gallery": {
+      "mode": "slideshow",
+      "speed": "normal",
+      "photos": [
+        {
+          "id": "gal-1797005209218-0",
+          "url": "/uploads/gal-1797005209194-c1bfc82b.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        },
+        {
+          "id": "gal-1797005209218-1",
+          "url": "/uploads/gal-1797005209195-7d87bc48.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        },
+        {
+          "id": "gal-1797005209218-2",
+          "url": "/uploads/gal-1797005209197-e0c9e8a5.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        },
+        {
+          "id": "gal-1797005209218-3",
+          "url": "/uploads/gal-1797005209197-831364f7.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        },
+        {
+          "id": "gal-1797005209218-4",
+          "url": "/uploads/gal-1797005209198-613f16fb.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        },
+        {
+          "id": "gal-1797005209218-5",
+          "url": "/uploads/gal-1797005209199-d8ece620.jpg",
+          "year": "2025",
+          "caption": "",
+          "tag": ""
+        }
+      ]
+    },
+    "visibility": {
+      "openingGate": true,
+      "music": true,
+      "greeting": true,
+      "countdown": true,
+      "eventDetails": true,
+      "rundown": false,
+      "dresscode": false,
+      "gallery": true,
+      "importantNotes": true,
+      "rsvpForm": true,
+      "wishesList": true,
+      "ornaments": true
+    },
+    "updatedAt": "2026-12-11T16:16:38.805Z"
+  },
+  "rsvps": [
+    {
+      "id": "rsvp-101",
+      "name": "Clara Natalia",
+      "department": "HR/GA",
+      "status": "hadir",
+      "guestCount": 1,
+      "message": "Tidak sabar merayakan Natal bersama seluruh tim! Semoga tahun depan semakin solid dan penuh berkat.",
+      "checkedIn": true,
+      "checkedInAt": "2026-12-11T08:00:00.000Z",
+      "createdAt": "2026-12-09T10:15:00.000Z"
+    },
+    {
+      "id": "rsvp-102",
+      "name": "Andreas Kurniawan",
+      "department": "IT/EDP",
+      "status": "hadir",
+      "guestCount": 2,
+      "message": "Selamat Natal untuk semua rekan kerja! Semoga damai dan sukacita menyertai keluarga kita semua.",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-09T13:40:00.000Z"
+    },
+    {
+      "id": "rsvp-103",
+      "name": "Maria Fransiska",
+      "department": "Finance",
+      "status": "hadir",
+      "guestCount": 1,
+      "message": "Terima kasih panitia yang sudah menyiapkan acara sehangat ini. Sampai bertemu di Ballroom!",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-10T02:20:00.000Z"
+    },
+    {
+      "id": "rsvp-104",
+      "name": "Daniel Hartono",
+      "department": "Production",
+      "status": "hadir",
+      "guestCount": 1,
+      "message": "Tim Produksi siap meramaikan acara dan bawa kado spesial. Merry Christmas!",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-10T05:05:00.000Z"
+    },
+    {
+      "id": "rsvp-105",
+      "name": "Grace Permata",
+      "department": "Marketing",
+      "status": "tidak_hadir",
+      "guestCount": 0,
+      "message": "Mohon maaf belum bisa hadir langsung karena agenda dinas luar kota, tapi doa dan salam hangat selalu untuk teman-teman.",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-10T07:50:00.000Z"
+    },
+    {
+      "id": "rsvp-106",
+      "name": "Yohanes Prasetyo",
+      "department": "Accounting",
+      "status": "hadir",
+      "guestCount": 1,
+      "message": "Semoga kebersamaan Natal tahun ini membawa energi positif bagi seluruh divisi di 2027.",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-10T11:30:00.000Z"
+    },
+    {
+      "id": "rsvp-107",
+      "name": "Nadia Kusuma",
+      "department": "QA/QC",
+      "status": "hadir",
+      "guestCount": 1,
+      "message": "Selamat Natal & Tahun Baru! Senang sekali bisa tutup tahun bersama keluarga besar kantor.",
+      "checkedIn": false,
+      "checkedInAt": null,
+      "createdAt": "2026-12-11T01:10:00.000Z"
+    }
+  ],
+  "adminAuth": null
+}
