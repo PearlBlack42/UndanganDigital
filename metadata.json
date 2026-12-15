@@ -1,0 +1,6 @@
+{
+  "name": "Perayaan Natal Kantor — Undangan Digital",
+  "description": "Undangan digital perayaan Natal dan Year-End Gathering perusahaan lengkap dengan sapaan personal, countdown, rundown, RSVP karyawan, dan panel panitia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,25 @@
+# Dependencies & Build outputs
+node_modules/
+build/
+dist/
+coverage/
+.vercel/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Local runtime data, credentials, & uploaded media (keep data/seed.ts tracked)
+data/saas-store.json
+data/store.json
+data/*.tmp.json
+data/uploads/
+public/uploads/
+*.pem
+*.key
