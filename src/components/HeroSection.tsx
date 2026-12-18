@@ -5,6 +5,7 @@ import {
   DEFAULT_HERO_IMAGE_URL,
   DEFAULT_IMAGE_POSITION,
   buildImageRenderStyle,
+  parseHeroNoticeBlocks,
 } from '../utils/eventConfig';
 import { getCategoryMeta } from '../utils/eventTemplates';
 import type { RecipientInfo } from '../utils/invitation';
@@ -51,6 +52,10 @@ export function HeroSection({
   const displayRecipientName = recipient.isPersonalized
     ? recipient.name
     : meta.defaultRecipientFallback;
+  const heroNoticeBlocks = event.showHeroNotice
+    ? parseHeroNoticeBlocks(event.heroNoticeText || '')
+    : [];
+  const hasHeroNotice = heroNoticeBlocks.length > 0;
 
   return (
     <section
@@ -103,12 +108,68 @@ export function HeroSection({
                   {event.eventTitle}
                 </h1>
 
-                <p
-                  className="mt-3 max-w-xl text-sm leading-relaxed sm:mt-4 sm:text-base md:text-lg"
-                  style={{ color: 'var(--t-muted)' }}
-                >
-                  {event.eventSubtitle}
-                </p>
+                {hasHeroNotice ? (
+                  <div
+                    data-testid="hero-notice"
+                    className="mt-4 max-w-xl border border-l-2 px-4 py-3.5 sm:mt-5 sm:px-5 sm:py-4"
+                    style={{
+                      backgroundColor: 'var(--t-surface)',
+                      borderColor: 'var(--t-border)',
+                      borderLeftColor: 'var(--t-accent)',
+                    }}
+                  >
+                    {heroNoticeBlocks.map((block, idx) => {
+                      if (block.type === 'heading') {
+                        return (
+                          <p
+                            key={`hn-h-${idx}`}
+                            className={`${idx === 0 ? '' : 'mt-3'} text-sm font-semibold tracking-tight sm:text-[15px]`}
+                            style={{ color: 'var(--t-heading)' }}
+                          >
+                            {block.text}
+                          </p>
+                        );
+                      }
+                      if (block.type === 'list') {
+                        return (
+                          <ul
+                            key={`hn-l-${idx}`}
+                            className={`${idx === 0 ? '' : 'mt-2'} space-y-1.5 text-[13px] leading-relaxed sm:text-sm`}
+                            style={{ color: 'var(--t-text)' }}
+                          >
+                            {block.items.map((item, itemIdx) => (
+                              <li key={`hn-li-${idx}-${itemIdx}`} className="flex items-start gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                                  style={{ backgroundColor: 'var(--t-accent)' }}
+                                />
+                                <span className="min-w-0 break-words">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        );
+                      }
+                      return (
+                        <p
+                          key={`hn-p-${idx}`}
+                          className={`${idx === 0 ? '' : 'mt-1.5'} text-[13px] leading-relaxed sm:text-sm`}
+                          style={{ color: 'var(--t-text)' }}
+                        >
+                          {block.text}
+                        </p>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p
+                    data-testid="hero-subtitle"
+                    className="mt-3 max-w-xl text-sm leading-relaxed sm:mt-4 sm:text-base md:text-lg"
+                    style={{ color: 'var(--t-muted)' }}
+                  >
+                    {event.eventSubtitle}
+                  </p>
+                )}
 
                 {/* Personal greeting line */}
                 <div className="mt-6 border-y py-4 sm:mt-7" style={{ borderColor: 'var(--t-border)' }}>

@@ -110,11 +110,18 @@ test('Vercel/Supabase cloud mode auto-seeds christmas-2026 & Super Admin idempot
     assert.equal(health.cloudPersistent, true);
     assert.equal(health.hasDefaultChristmas, true);
 
-    // 2. Public /api/u/christmas-2026 resolves from seeded Supabase store
+    // 2. Public /api/u/christmas-2026 resolves from seeded Supabase store with default hero notice
     const xmasRes = await fetch(`${base1}/api/u/christmas-2026`);
     assert.equal(xmasRes.status, 200);
-    const xmas = (await xmasRes.json()) as { slug: string; id: string };
+    const xmas = (await xmasRes.json()) as {
+      slug: string;
+      id: string;
+      event: { showHeroNotice?: boolean; heroNoticeText?: string };
+    };
     assert.equal(xmas.slug, 'christmas-2026');
+    assert.equal(xmas.event.showHeroNotice, true);
+    assert.ok(xmas.event.heroNoticeText?.includes('✨ Doorprize Menarik!'));
+    assert.ok(xmas.event.heroNoticeText?.includes('🎁 Tukar Kado'));
 
     // 3. Login as Super Admin behind simulated Vercel HTTPS proxy (X-Forwarded-Proto: https)
     const loginRes = await fetch(`${base1}/api/auth/login`, {
@@ -161,6 +168,26 @@ test('Vercel/Supabase cloud mode auto-seeds christmas-2026 & Super Admin idempot
       )
     );
     assert.equal(mock.uploadedObjects.size, 1);
+
+    // 4b. Super Admin updates hero notice via PUT and change persists in Supabase KV store
+    const updateNoticeRes = await fetch(`${base1}/api/invitations/${xmas.id}`, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${loginData.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        showHeroNotice: true,
+        heroNoticeText: '✨ Info Update\n- Poin 1\n- Poin 2',
+      }),
+    });
+    assert.equal(updateNoticeRes.status, 200);
+    const refreshedXmasRes = await fetch(`${base1}/api/u/christmas-2026`);
+    const refreshedXmas = (await refreshedXmasRes.json()) as {
+      event: { showHeroNotice?: boolean; heroNoticeText?: string };
+    };
+    assert.equal(refreshedXmas.event.showHeroNotice, true);
+    assert.equal(refreshedXmas.event.heroNoticeText, '✨ Info Update\n- Poin 1\n- Poin 2');
 
     // 5. Simulated cold start #2 against same Supabase row is idempotent (no duplicate Super Admin or christmas-2026)
     const app2 = createExpressApp({ repository, blobStorage });

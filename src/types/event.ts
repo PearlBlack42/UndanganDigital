@@ -290,6 +290,8 @@ export interface EventConfig {
   committeeName: string;
   eventTitle: string;
   eventSubtitle: string;
+  showHeroNotice?: boolean;
+  heroNoticeText?: string;
   christmasTheme: string;
   themeQuote: string;
   quoteSource: string;

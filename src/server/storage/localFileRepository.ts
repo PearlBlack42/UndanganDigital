@@ -10,7 +10,10 @@ import type {
   PlatformProfile,
   UserAccount,
 } from '../../types/saas.js';
-import { normalizeEventConfig } from '../../utils/eventConfig.js';
+import {
+  normalizeEventConfig,
+  normalizeInvitationEventForSlug,
+} from '../../utils/eventConfig.js';
 import type { DataRepository } from './types.js';
 
 export const DEFAULT_MIGRATED_SLUG = 'christmas-2026';
@@ -67,7 +70,7 @@ function buildSeedMultiTenantStore(legacyStorePath: string): MultiTenantStoreDat
       const raw = fs.readFileSync(legacyStorePath, 'utf-8');
       const parsed = JSON.parse(raw) as StoreData;
       if (parsed && parsed.event && Array.isArray(parsed.rsvps)) {
-        legacyEvent = normalizeEventConfig(parsed.event);
+        legacyEvent = normalizeInvitationEventForSlug(DEFAULT_MIGRATED_SLUG, parsed.event);
         legacyRsvps = parsed.rsvps;
       }
     } catch {
@@ -126,7 +129,7 @@ export class LocalFileDataRepository implements DataRepository {
       };
       parsed.invitations = parsed.invitations.map((inv) => ({
         ...inv,
-        event: normalizeEventConfig(inv.event),
+        event: normalizeInvitationEventForSlug(inv.slug, inv.event),
         rsvps: Array.isArray(inv.rsvps) ? inv.rsvps : [],
       }));
       return parsed;

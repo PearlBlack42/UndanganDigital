@@ -5,7 +5,10 @@ import type {
   PlatformProfile,
   UserAccount,
 } from '../../types/saas.js';
-import { normalizeEventConfig } from '../../utils/eventConfig.js';
+import {
+  normalizeEventConfig,
+  normalizeInvitationEventForSlug,
+} from '../../utils/eventConfig.js';
 import {
   DEFAULT_MIGRATED_SLUG,
   LocalFileDataRepository,
@@ -73,7 +76,7 @@ export class SupabaseKvDataRepository implements DataRepository {
         platform: { ...createDefaultPlatformProfile(), ...(existing.platform || {}) },
         invitations: existing.invitations.map((inv) => ({
           ...inv,
-          event: normalizeEventConfig(inv.event),
+          event: normalizeInvitationEventForSlug(inv.slug, inv.event),
           rsvps: Array.isArray(inv.rsvps) ? inv.rsvps : [],
         })),
       };

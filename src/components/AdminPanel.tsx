@@ -36,6 +36,7 @@ import type {
   WhatsAppForwarderConfig,
 } from '../types/event';
 import {
+  DEFAULT_CHRISTMAS_HERO_NOTICE,
   DEFAULT_COMPANY_LOGO_HEIGHT,
   DEFAULT_IMAGE_FIT,
   DEFAULT_IMAGE_POSITION,
@@ -44,6 +45,7 @@ import {
   DEFAULT_WHATSAPP_FORWARDER,
   DRESSCODE_STYLE_PRESETS,
   MAX_COMPANY_LOGO_HEIGHT,
+  MAX_HERO_NOTICE_LENGTH,
   MIN_COMPANY_LOGO_HEIGHT,
 } from '../utils/eventConfig';
 import { applyCopywritingToEvent } from '../data/contentPresets';
@@ -1629,6 +1631,95 @@ export function AdminPanel({
                     onChange={(e) => setDraftEvent({ ...draftEvent, eventTitle: e.target.value })}
                     className="mt-1 min-h-[42px] w-full border border-[#D4CCB8] bg-[#FAF7F2] px-3 text-sm"
                   />
+                </div>
+
+                <div>
+                  <label htmlFor="ev-subtitle" className="block text-xs font-semibold uppercase text-[#4A554E]">
+                    Sub-judul Hero (Fallback saat Info Tambahan nonaktif)
+                  </label>
+                  <input
+                    id="ev-subtitle"
+                    type="text"
+                    maxLength={240}
+                    value={draftEvent.eventSubtitle}
+                    onChange={(e) => setDraftEvent({ ...draftEvent, eventSubtitle: e.target.value })}
+                    className="mt-1 min-h-[42px] w-full border border-[#D4CCB8] bg-[#FAF7F2] px-3 text-sm"
+                  />
+                </div>
+
+                {/* Info Tambahan / Pengumuman di Hero (Doorprize & Tukar Kado) */}
+                <div className="space-y-3 border border-[#E5DEC9] bg-[#FAF7F2]/60 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <label
+                      htmlFor="ev-show-hero-notice"
+                      className="inline-flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-[#13382C]"
+                    >
+                      <input
+                        id="ev-show-hero-notice"
+                        type="checkbox"
+                        checked={Boolean(draftEvent.showHeroNotice)}
+                        onChange={(e) =>
+                          setDraftEvent({
+                            ...draftEvent,
+                            showHeroNotice: e.target.checked,
+                          })
+                        }
+                        className="h-4 w-4 accent-[#13382C] cursor-pointer"
+                      />
+                      <span>Tampilkan Info Tambahan / Doorprize &amp; Tukar Kado di Hero</span>
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDraftEvent({
+                          ...draftEvent,
+                          showHeroNotice: true,
+                          heroNoticeText: DEFAULT_CHRISTMAS_HERO_NOTICE,
+                        })
+                      }
+                      className="text-[11px] font-semibold text-[#7E632E] underline underline-offset-4 hover:text-[#13382C] cursor-pointer"
+                    >
+                      Isi Contoh Doorprize &amp; Tukar Kado
+                    </button>
+                  </div>
+
+                  <p className="text-xs leading-relaxed text-[#5A665F]">
+                    Jika diaktifkan dan diisi, teks ini tampil tepat di bawah judul utama Hero (di atas blok &ldquo;Salam hangat untuk&rdquo;). Jika nonaktif atau kosong, undangan menampilkan Sub-judul Hero standar.
+                  </p>
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="ev-hero-notice-text"
+                        className="block text-xs font-semibold uppercase text-[#4A554E]"
+                      >
+                        Isi Info / Pengumuman Hero (Multi-baris &amp; Bullet List)
+                      </label>
+                      <span className="font-mono text-[11px] text-[#6A756E]">
+                        {(draftEvent.heroNoticeText || '').length}/{MAX_HERO_NOTICE_LENGTH}
+                      </span>
+                    </div>
+                    <textarea
+                      id="ev-hero-notice-text"
+                      rows={7}
+                      maxLength={MAX_HERO_NOTICE_LENGTH}
+                      value={draftEvent.heroNoticeText || ''}
+                      onChange={(e) =>
+                        setDraftEvent({
+                          ...draftEvent,
+                          heroNoticeText: e.target.value,
+                        })
+                      }
+                      placeholder={'✨ Doorprize Menarik!\nTulis info singkat acara...\n🎁 Tukar Kado\n- Poin ketentuan pertama\n- Poin ketentuan kedua'}
+                      className={`mt-1 w-full border border-[#D4CCB8] bg-white p-3 text-xs leading-relaxed transition-opacity ${
+                        draftEvent.showHeroNotice ? 'opacity-100' : 'opacity-70'
+                      }`}
+                    />
+                    <p className="mt-1 text-[11px] text-[#6A756E]">
+                      Tip: Gunakan Enter untuk baris baru dan awali baris dengan <code className="bg-[#EFE9DC] px-1">- </code> untuk membuat daftar bullet rapi.
+                    </p>
+                  </div>
                 </div>
 
                 <div>

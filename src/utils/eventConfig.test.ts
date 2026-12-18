@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  DEFAULT_CHRISTMAS_HERO_NOTICE,
   DEFAULT_COMPANY_LOGO_HEIGHT,
   DEFAULT_GALLERY_PHOTOS,
   DEFAULT_IMAGE_FIT,
@@ -22,14 +23,17 @@ import {
   normalizeEventCategory,
   normalizeEventConfig,
   normalizeGalleryConfig,
+  normalizeHeroNoticeText,
   normalizeImageFit,
   normalizeImagePosition,
   normalizeImageZoom,
+  normalizeInvitationEventForSlug,
   normalizeMusicCustomTracks,
   normalizeOptionalImageUrl,
   normalizeSectionVisibility,
   normalizeWhatsAppForwarder,
   parseAndValidateEventConfigImport,
+  parseHeroNoticeBlocks,
   parseImagePosition,
   resolveActiveMusicTrack,
 } from './eventConfig';
@@ -240,5 +244,57 @@ test('event config JSON export/import round-trips cleanly and rejects invalid or
   if (sanitizedImport.ok) {
     assert.equal(sanitizedImport.event.heroImageUrl, '');
     assert.equal(sanitizedImport.event.mapsUrl, 'https://maps.google.com/?q=Jakarta');
+    assert.equal(sanitizedImport.event.showHeroNotice, true);
+    assert.equal(sanitizedImport.event.heroNoticeText, DEFAULT_CHRISTMAS_HERO_NOTICE);
   }
+});
+
+test('hero notice supports default christmas-2026 seed, bullet parsing, and backward-compatible KV fallback', () => {
+  const { event } = createSeedStore();
+  assert.equal(event.showHeroNotice, true);
+  assert.equal(event.heroNoticeText, DEFAULT_CHRISTMAS_HERO_NOTICE);
+
+  // Parse default Christmas Doorprize & Tukar Kado text
+  const blocks = parseHeroNoticeBlocks(DEFAULT_CHRISTMAS_HERO_NOTICE);
+  assert.equal(blocks.length, 4);
+  assert.deepEqual(blocks[0], { type: 'heading', text: '✨ Doorprize Menarik!' });
+  assert.deepEqual(blocks[1], {
+    type: 'paragraph',
+    text: 'Setiap peserta akan mendapatkan nomor doorprize saat hadir di lokasi acara. Jadi, jangan lupa datang dan ambil nomor doorprizemu, ya!',
+  });
+  assert.deepEqual(blocks[2], { type: 'heading', text: '🎁 Tukar Kado' });
+  assert.deepEqual(blocks[3], {
+    type: 'list',
+    items: [
+      'Setiap peserta yang mengikuti tukar kado wajib membawa kado dengan nilai minimal Rp50.000.',
+      'Kado tidak diperbolehkan berupa makanan atau minuman.',
+      'Kado dibungkus menggunakan kertas kado tanpa mencantumkan nama pengirim.',
+      'Nomor tukar kado akan diberikan oleh panitia saat peserta menyerahkan kado di lokasi acara.',
+    ],
+  });
+
+  // Control characters stripped and CRLF normalized
+  assert.equal(normalizeHeroNoticeText('  Baris 1\r\n\u0000- Poin A\r\n  '), 'Baris 1\n- Poin A');
+
+  // Legacy KV record without heroNotice fields: christmas-2026 auto-backfills default notice
+  const legacyEvent = { ...event };
+  delete legacyEvent.showHeroNotice;
+  delete legacyEvent.heroNoticeText;
+  const normalizedChristmas = normalizeInvitationEventForSlug('christmas-2026', legacyEvent);
+  assert.equal(normalizedChristmas.showHeroNotice, true);
+  assert.equal(normalizedChristmas.heroNoticeText, DEFAULT_CHRISTMAS_HERO_NOTICE);
+
+  // Explicit false on christmas-2026 is preserved (not overwritten back to true)
+  const disabledChristmas = normalizeInvitationEventForSlug('christmas-2026', {
+    ...legacyEvent,
+    showHeroNotice: false,
+    heroNoticeText: '',
+  });
+  assert.equal(disabledChristmas.showHeroNotice, false);
+  assert.equal(disabledChristmas.heroNoticeText, '');
+
+  // Other tenants without heroNotice fields fall back cleanly to disabled
+  const normalizedOther = normalizeInvitationEventForSlug('wedding-budi-ani', legacyEvent);
+  assert.equal(normalizedOther.showHeroNotice, false);
+  assert.equal(normalizedOther.heroNoticeText, '');
 });

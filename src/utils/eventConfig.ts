@@ -35,6 +35,89 @@ export const DEFAULT_COMPANY_LOGO_HEIGHT = 40;
 export const MIN_COMPANY_LOGO_HEIGHT = 28;
 export const MAX_COMPANY_LOGO_HEIGHT = 56;
 
+export const MAX_HERO_NOTICE_LENGTH = 1500;
+
+export const DEFAULT_CHRISTMAS_HERO_NOTICE = [
+  '✨ Doorprize Menarik!',
+  'Setiap peserta akan mendapatkan nomor doorprize saat hadir di lokasi acara. Jadi, jangan lupa datang dan ambil nomor doorprizemu, ya!',
+  '🎁 Tukar Kado',
+  '- Setiap peserta yang mengikuti tukar kado wajib membawa kado dengan nilai minimal Rp50.000.',
+  '- Kado tidak diperbolehkan berupa makanan atau minuman.',
+  '- Kado dibungkus menggunakan kertas kado tanpa mencantumkan nama pengirim.',
+  '- Nomor tukar kado akan diberikan oleh panitia saat peserta menyerahkan kado di lokasi acara.',
+].join('\n');
+
+export type HeroNoticeBlock =
+  | { type: 'heading'; text: string }
+  | { type: 'paragraph'; text: string }
+  | { type: 'list'; items: string[] };
+
+export function normalizeHeroNoticeText(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, MAX_HERO_NOTICE_LENGTH);
+}
+
+const HERO_NOTICE_BULLET_RE = /^[-•*]\s+(.+)$/;
+
+export function parseHeroNoticeBlocks(rawText: string): HeroNoticeBlock[] {
+  const normalized = normalizeHeroNoticeText(rawText);
+  if (!normalized) return [];
+
+  const rawLines = normalized.split('\n');
+  const blocks: HeroNoticeBlock[] = [];
+  let currentList: string[] = [];
+
+  const flushList = () => {
+    if (currentList.length > 0) {
+      blocks.push({ type: 'list', items: currentList });
+      currentList = [];
+    }
+  };
+
+  for (let i = 0; i < rawLines.length; i++) {
+    const line = rawLines[i].trim();
+    if (!line) {
+      flushList();
+      continue;
+    }
+
+    const bulletMatch = line.match(HERO_NOTICE_BULLET_RE);
+    if (bulletMatch) {
+      currentList.push(bulletMatch[1].trim());
+      continue;
+    }
+
+    flushList();
+
+    // Treat short title-like lines (e.g. "✨ Doorprize Menarik!", "🎁 Tukar Kado") followed by content as headings
+    let nextNonEmpty = '';
+    for (let j = i + 1; j < rawLines.length; j++) {
+      const candidate = rawLines[j].trim();
+      if (candidate) {
+        nextNonEmpty = candidate;
+        break;
+      }
+    }
+
+    const isHeading =
+      line.length <= 64 &&
+      !line.endsWith('.') &&
+      nextNonEmpty.length > 0;
+
+    blocks.push({
+      type: isHeading ? 'heading' : 'paragraph',
+      text: line,
+    });
+  }
+
+  flushList();
+  return blocks;
+}
+
 export const DEFAULT_GALLERY_PHOTOS: GalleryPhoto[] = [];
 
 export const DEFAULT_GALLERY_CONFIG: GalleryConfig = {
@@ -575,6 +658,8 @@ export function normalizeEventConfig(event: EventConfig): EventConfig {
   return {
     ...event,
     eventCategory,
+    showHeroNotice: Boolean(event.showHeroNotice),
+    heroNoticeText: normalizeHeroNoticeText(event.heroNoticeText),
     closingText: cleanStr(event.closingText, 300) || undefined,
     whatsappTemplate: cleanStr(event.whatsappTemplate, 1200) || undefined,
     companyLogoUrl: normalizeOptionalImageUrl(event.companyLogoUrl),
@@ -608,6 +693,30 @@ export function normalizeEventConfig(event: EventConfig): EventConfig {
     gallery: normalizeGalleryConfig(event.gallery),
     dresscodeSwatches: normalizeDresscodeSwatches(event.dresscodeSwatches),
   };
+}
+
+/**
+ * Backward-compatible event normalization per invitation slug.
+ * Existing `christmas-2026` records in Supabase KV (`saas_kv_store`) or local JSON
+ * that predate `showHeroNotice` / `heroNoticeText` automatically receive the default
+ * Doorprize & Tukar Kado notice until explicitly changed by an admin.
+ * All other tenants/events default to `showHeroNotice: false` cleanly without errors.
+ */
+export function normalizeInvitationEventForSlug(slug: string, event: EventConfig): EventConfig {
+  const raw = event as EventConfig & { showHeroNotice?: unknown; heroNoticeText?: unknown };
+  const isDefaultChristmas = slug.trim().toLowerCase() === 'christmas-2026';
+  const missingHeroNoticeFields =
+    raw.showHeroNotice === undefined && raw.heroNoticeText === undefined;
+
+  if (isDefaultChristmas && missingHeroNoticeFields) {
+    return normalizeEventConfig({
+      ...event,
+      showHeroNotice: true,
+      heroNoticeText: DEFAULT_CHRISTMAS_HERO_NOTICE,
+    });
+  }
+
+  return normalizeEventConfig(event);
 }
 
 /**
@@ -777,6 +886,8 @@ export function parseAndValidateEventConfigImport(rawText: string): EventConfigI
     committeeName: cleanStr(candidate.committeeName, 120) || 'Panitia Acara',
     eventTitle: eventTitle.slice(0, 140),
     eventSubtitle: cleanStr(candidate.eventSubtitle, 240),
+    showHeroNotice: Boolean(candidate.showHeroNotice),
+    heroNoticeText: normalizeHeroNoticeText(candidate.heroNoticeText),
     christmasTheme: cleanStr(candidate.christmasTheme, 180) || eventTitle.slice(0, 180),
     themeQuote: cleanStr(candidate.themeQuote, 360),
     quoteSource: cleanStr(candidate.quoteSource, 120),

@@ -24,6 +24,7 @@ import {
   normalizeEventCategory,
   normalizeEventConfig,
   normalizeGalleryConfig,
+  normalizeHeroNoticeText,
   normalizeImageFit,
   normalizeImagePosition,
   normalizeImageZoom,
@@ -329,6 +330,14 @@ function sanitizeUpdatedEvent(
     eventTitle: sanitizeText(body.eventTitle ?? current.eventTitle, 140) || current.eventTitle,
     eventSubtitle:
       sanitizeText(body.eventSubtitle ?? current.eventSubtitle, 240) || current.eventSubtitle,
+    showHeroNotice:
+      typeof body.showHeroNotice === 'boolean'
+        ? body.showHeroNotice
+        : Boolean(current.showHeroNotice),
+    heroNoticeText:
+      body.heroNoticeText !== undefined
+        ? normalizeHeroNoticeText(body.heroNoticeText)
+        : normalizeHeroNoticeText(current.heroNoticeText),
     christmasTheme:
       sanitizeText(body.christmasTheme ?? current.christmasTheme, 180) || current.christmasTheme,
     themeQuote: sanitizeText(body.themeQuote ?? current.themeQuote, 360) || current.themeQuote,

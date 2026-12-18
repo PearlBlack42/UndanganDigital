@@ -1,6 +1,7 @@
 import type { StoreData } from '../src/types/event.js';
 import { DEFAULT_THEME_CONFIG } from '../src/utils/theme.js';
 import {
+  DEFAULT_CHRISTMAS_HERO_NOTICE,
   DEFAULT_GALLERY_CONFIG,
   DEFAULT_MUSIC_TRACK_ID,
   DEFAULT_SECTION_VISIBILITY,
@@ -24,6 +25,8 @@ export function createSeedStore(): StoreData {
       committeeName: 'Panitia Natal 2026',
       eventTitle: 'Christmas Celebration & Year-End Gathering',
       eventSubtitle: 'Merayakan Kasih, Rasa Syukur, dan Kebersamaan Keluarga Besar Perusahaan',
+      showHeroNotice: true,
+      heroNoticeText: DEFAULT_CHRISTMAS_HERO_NOTICE,
       christmasTheme: 'Light of Togetherness, Strength for Tomorrow',
       themeQuote:
         'Terang yang kita bagikan dalam kerja sama sehari-hari adalah hadiah terindah bagi sesama di sepanjang tahun.',
